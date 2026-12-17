@@ -62,7 +62,6 @@ function NavBar() {
   const [targetUrl, setTargetUrl] = useState('https://www.audi.de');
   const [gescrollt, setGescrollt] = useState(false);
 
-  // audi.de: die Leiste liegt transparent auf dem Hero und wird beim Scrollen deckend
   useEffect(() => {
     const onScroll = () => setGescrollt(window.scrollY > 8);
     onScroll();
@@ -166,7 +165,7 @@ function NavBar() {
         </div>
       </nav>
 
-      {/* Mobiles Menue — inklusive Unterseiten, die es im Hover-Flyout nur am Desktop gibt */}
+      {/* Mobiles Menue mit den Unterseiten, die es sonst nur im Desktop-Flyout gibt. */}
       {isOpen && (
         <div className="lg:hidden border-t border-line bg-canvas">
           <div className="shell max-h-[70svh] overflow-y-auto py-4">
@@ -218,7 +217,6 @@ function NavBar() {
         </div>
       )}
 
-      {/* Desktop-Flyout */}
       {activeSubmenu && currentSubmenuData && (
         <div
           className="hidden lg:block border-t border-line bg-canvas"

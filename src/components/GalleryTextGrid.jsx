@@ -1,15 +1,6 @@
 import { asset } from '../lib/asset';
 
-/**
- * Redaktionelles Bild-Text-Raster: Breit- und Hochformat stehen ab Tablet
- * nebeneinander (8/4-Spalten statt der klassischen 7/5 — 20 % der
- * Hochformat-Breite wandern zum Querformat, das dadurch automatisch auch
- * hoeher wird). Das Hochformat wird per eigener Aspect-Ratio exakt auf
- * diese neue, groessere Hoehe gedeckelt (object-cover schneidet den Rest
- * weg) — sonst reisst die natuerliche Hochformat-Hoehe eine Luecke unter
- * dem kuerzeren Breitbild auf. Mobil steht jedes Bild einzeln und behaelt
- * sein natuerliches 3:4-Verhaeltnis.
- */
+/** 8/4 statt 7/5 Spalten, und das Hochformat wird per Aspect-Ratio auf die Hoehe des Breitbilds gedeckelt, damit darunter keine Luecke aufreisst. */
 const GalleryTextGrid = ({ headline, galleryItems }) => {
   if (!galleryItems?.length) return null;
 

@@ -129,9 +129,7 @@ function Footer() {
         </div>
 
         <div className="mt-12 border-t border-line pt-8">
-          {/* Echter Rechtshinweis — der einzige Block im Footer, der nicht Teil des
-              Nachbaus ist. Steht deshalb vor den nachgebauten Rechtslinks und offen
-              im Fluss, nicht in einem aufklappbaren Element. */}
+          {/* Echter Rechtshinweis und als einziger Block nicht Teil des Nachbaus, deshalb offen im Fluss vor den nachgebauten Rechtslinks. */}
           <aside className="rounded-card border border-line-strong bg-surface p-6">
             <h2 className="text-headline-4 text-ink">Hinweis zu diesem Projekt</h2>
             <p className="mt-3 max-w-prose text-ui text-ink-muted text-pretty">
@@ -161,7 +159,7 @@ function Footer() {
             ))}
           </ul>
 
-          {/* Teil des Nachbaus, wie auf audi.de — der echte Hinweis steht oben. */}
+          {/* Teil des Nachbaus wie auf audi.de, der echte Hinweis steht oben. */}
           <p className="mt-6 text-fine text-ink-faint">© 2026 AUDI AG. Alle Rechte vorbehalten</p>
 
           <p className="mt-4 max-w-prose text-fine text-ink-faint text-pretty">

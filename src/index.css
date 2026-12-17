@@ -1,10 +1,6 @@
 @import "tailwindcss";
 
-/* ---------------------------------------------------------------
-   Schrift
-   Der aktuelle Audi-Auftritt nutzt ausschliesslich AudiType Regular.
-   Extended und Wide kommen dort nicht vor — deshalb hier auch nicht.
-   --------------------------------------------------------------- */
+/* Nur AudiType Regular, weil der aktuelle Audi-Auftritt Extended und Wide nicht nutzt. */
 
 @font-face {
   font-family: 'AudiType';
@@ -28,15 +24,9 @@
   font-style: normal;
 }
 
-/* ---------------------------------------------------------------
-   Design-Tokens
-   Werte am 14.08.2026 an audi.de gemessen. Die Groessen dort sind
-   in vier Stufen gestaffelt (320 / 768 / 1024 / 1440) — hier als
-   clamp() nachgebaut, damit auch krumme Breiten sauber sitzen.
-   --------------------------------------------------------------- */
+/* Am 14.08.2026 an audi.de gemessen und dessen vier Stufen als clamp() nachgebaut, damit auch krumme Breiten sauber sitzen. */
 
 @theme {
-  /* Flaechen und Text */
   --color-canvas: #101319;
   --color-surface: #181d25;
   --color-surface-raised: #2a3340;
@@ -47,10 +37,8 @@
   --color-line-strong: rgb(219 223 230 / 0.38);
   --color-veil: rgb(154 163 177 / 0.1);
 
-  /* Schrift */
   --font-audi: 'AudiType', sans-serif;
 
-  /* Typo-Skala: display fuer Hero-Aussagen, headline fuer Struktur */
   --text-display-1: clamp(2.5rem, 1.929rem + 2.857vw, 4.5rem);
   --text-display-1--line-height: 1.1;
   --text-display-2: clamp(2.25rem, 1.821rem + 2.143vw, 3.75rem);
@@ -74,25 +62,18 @@
   --text-fine: 0.75rem;
   --text-fine--line-height: 1.67;
 
-  /* Seitenrand: 16px bei 320 bis 96px bei 1440 */
+  /* Seitenrand von 16px bei 320 bis 96px bei 1440. */
   --spacing-page: clamp(1rem, 7.143vw - 0.429rem, 6rem);
 
-  /* Vertikale Rhythmik der Sektionen */
   --spacing-block: clamp(3.5rem, 1.75rem + 8.75vw, 7.5rem);
   --spacing-block-tight: clamp(2.5rem, 1.5rem + 5vw, 4.5rem);
 
-  /* Radien */
   --radius-card: 20px;
   --radius-inset: 10px;
   --radius-pill: 999px;
 
-  /* Rasterbreite */
   --container-shell: 1920px;
 }
-
-/* ---------------------------------------------------------------
-   Basis
-   --------------------------------------------------------------- */
 
 :root {
   background-color: var(--color-canvas);
@@ -108,7 +89,7 @@ body {
   hyphens: auto;
 }
 
-/* Sichtbarer, markenkonformer Fokus statt Browser-Default */
+/* Markenkonformer Fokus statt Browser-Default. */
 :focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
@@ -128,21 +109,13 @@ body {
   }
 }
 
-/* ---------------------------------------------------------------
-   Komponentenklassen
-   In @layer components, damit Utility-Klassen wie lg:hidden diese
-   Regeln zuverlaessig ueberstimmen koennen (CSS-Cascade-Layers:
-   unlayered Regeln schlagen sonst jede Layer-Regel, unabhaengig
-   von Quelltext-Reihenfolge oder Spezifitaet).
-   --------------------------------------------------------------- */
+/* In @layer components, weil ungelayerte Regeln sonst jede Utility wie lg:hidden ueberstimmen. */
 
 @layer components {
-  /* Seitenraster: mittig, gedeckelt, mit Seitenrand aus dem Token */
   .shell {
     @apply w-full max-w-shell mx-auto px-page;
   }
 
-  /* Buttons — audi.de: 48px hoch, vollstaendig gerundet, AudiType 14px */
   .btn-primary,
   .btn-secondary,
   .btn-ghost {
@@ -163,13 +136,12 @@ body {
     @apply text-ink hover:bg-veil;
   }
 
-  /* Runder Icon-Button, 48x48 — shrink-0, damit er in engen Flex-Zeilen nicht schmaler wird */
+  /* shrink-0, damit er in engen Flex-Zeilen nicht schmaler wird. */
   .btn-icon {
     @apply inline-flex shrink-0 items-center justify-center size-12 rounded-pill
            text-ink transition-colors duration-200 hover:bg-veil;
   }
 
-  /* Textlink mit Pfeil, wie in den Audi-Teasern */
   .link-arrow {
     @apply inline-flex items-center gap-2 min-h-11 text-ui text-ink
            transition-opacity duration-200 hover:opacity-70;
@@ -184,7 +156,6 @@ body {
     transform: rotate(45deg);
   }
 
-  /* Bildrahmen mit Markenradius */
   .media {
     @apply overflow-hidden rounded-card bg-surface;
   }

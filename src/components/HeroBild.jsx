@@ -1,12 +1,6 @@
 import { asset } from '../lib/asset';
 
-/**
- * Vollflaechiges Bannerbild mit eingebrannter Schrift.
- * Anders als der Video-Hero wird hier nicht auf ein Kinoformat
- * zugeschnitten — ein Crop wuerde den Schriftzug im Bild auf
- * schmalen Viewports abschneiden. Stattdessen laeuft das Bild
- * immer ueber die volle Breite in seinem eigenen Seitenverhaeltnis.
- */
+/** Kein Zuschnitt aufs Kinoformat wie beim Video-Hero, weil ein Crop den eingebrannten Schriftzug auf schmalen Viewports abschneiden wuerde. */
 function HeroBild({ image, alt = '', width, height }) {
   return (
     <section className="w-full bg-surface">

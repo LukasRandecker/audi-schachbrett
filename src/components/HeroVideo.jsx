@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { asset } from '../lib/asset';
 
-/**
- * Vollflaechiger Hero mit Bewegtbild.
- * Seitenverhaeltnis folgt audi.de: hochkant am Handy, ab lg ein
- * breites Kinoformat (2.25:1) statt einer festen Viewport-Hoehe.
- */
+/** Seitenverhaeltnis wie auf audi.de statt fester Viewport-Hoehe: hochkant am Handy, ab lg 2.25:1. */
 function HeroVideo({ videoSrc, label = 'Hintergrundvideo', eyebrow, headline, copy, actions }) {
   const videoRef = useRef(null);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -39,7 +35,7 @@ function HeroVideo({ videoSrc, label = 'Hintergrundvideo', eyebrow, headline, co
 
       {hatText && (
         <>
-          {/* Verlauf sichert den Textkontrast, ohne das Bild flach zu machen */}
+          {/* Verlauf sichert den Textkontrast, ohne das Bild flach zu machen. */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas/85 via-canvas/25 to-canvas/50"
